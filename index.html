@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gabriel Proposal | Dulcie Boateng</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #0a0a0a;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(212, 175, 55, 0.5);
+            font-weight: bold;
+            letter-spacing: 2px;
+            z-index: 1000;
+            font-size: 0.9rem;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .scroll-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .scroll-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Gift Section */
+        .gift-container {
+            padding: 100px 20px;
+            min-height: 100vh;
+        }
+
+        .gift-box {
+            display: inline-block;
+            margin: 20px;
+            padding: 40px;
+            border: 1px solid #333;
+            border-radius: 15px;
+            width: 250px;
+            opacity: 0.2;
+            transform: translateY(50px);
+            transition: all 0.6s ease-out;
+            background: linear-gradient(145deg, #111, #050505);
+        }
+
+        .gift-box.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .gift-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .cash-stack {
+            font-size: 5rem;
+            color: #85bb65;
+            display: none;
+            margin-top: 50px;
+            animation: bounce 1s infinite;
+        }
+
+        /* Final Call to Action */
+        #final-ask {
+            display: none;
+            padding: 100px 20px;
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        #final-ask h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .acceptance-meter {
+            width: 80%;
+            height: 10px;
+            background: #333;
+            margin: 50px auto;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        #progress {
+            width: 0%;
+            height: 100%;
+            background: var(--gold);
+            transition: width 0.5s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="watermark">🏹CupidCrafted</div>
+
+    <header>
+        <h1>Angel Gabriel</h1>
+        <p class="subtitle">"The stage is over, Dulcie. Let's make it official."</p>
+        <div class="acceptance-meter"><div id="progress"></div></div>
+        <button class="scroll-btn" onclick="revealNext()">VIEW GABRIEL'S OFFER</button>
+    </header>
+
+    <div class="gift-container" id="gifts">
+        <div class="gift-box" id="gift1">
+            <div class="gift-icon">📱</div>
+            <h3>iPhone 17</h3>
+            <p>"For the main line."</p>
+        </div>
+        <div class="gift-box" id="gift2">
+            <div class="gift-icon">📱</div>
+            <h3>iPhone 17</h3>
+            <p>"For the business."</p>
+        </div>
+        <div class="gift-box" id="gift3">
+            <div class="gift-icon">📱</div>
+            <h3>iPhone 17</h3>
+            <p>"For the vibes."</p>
+        </div>
+
+        <div id="cash" class="cash-stack">💰 CASH MONEY 💰</div>
+    </div>
+
+    <div id="final-ask">
+        <h2>DULCIE BOATENG</h2>
+        <p style="font-size: 1.5rem;">The bank account is loaded and the iPhones are unboxed.</p>
+        <h1 style="color: black; margin-top: 30px;">BE MY VALENTINE?</h1>
+    </div>
+
+    <script>
+        let step = 0;
+        const progress = document.getElementById('progress');
+
+        function revealNext() {
+            step++;
+            
+            if (step === 1) {
+                document.getElementById('gift1').classList.add('revealed');
+                progress.style.width = '25%';
+                window.scrollTo({top: 800, behavior: 'smooth'});
+            } else if (step === 2) {
+                document.getElementById('gift2').classList.add('revealed');
+                progress.style.width = '50%';
+            } else if (step === 3) {
+                document.getElementById('gift3').classList.add('revealed');
+                progress.style.width = '75%';
+            } else if (step === 4) {
+                document.getElementById('cash').style.display = 'block';
+                progress.style.width = '100%';
+                setTimeout(() => {
+                    document.getElementById('final-ask').style.display = 'block';
+                    window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
